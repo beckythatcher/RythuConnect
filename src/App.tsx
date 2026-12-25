@@ -683,7 +683,7 @@ if (page === 'landing') {
           {/* VISUAL PANEL */}
           <aside className="relative hidden min-h-full bg-green-950 lg:block">
             <img
-              src="public/farmer_login.png"
+              src="/farmer_login.png"
               alt="Sunlit agricultural fields"
               className="absolute inset-0 h-full w-full object-cover"
             />
