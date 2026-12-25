@@ -292,7 +292,7 @@ if (page === 'landing') {
       <header className="relative z-10 flex items-center justify-between bg-white px-5 py-3 shadow-sm md:px-10">
         <div className="flex items-center gap-3">
           <img
-            src="public/farmConnect_logo_assest/farmconnect-logo.webp"
+            src="/farmConnect_logo_assest/farmconnect-logo.webp"
             alt="FarmConnect Logo"
             className="h-14 w-14 rounded-full object-contain"
           />
@@ -523,7 +523,7 @@ if (page === 'landing') {
       <footer className="bg-green-950 px-5 py-8 text-center text-green-100">
 
         <img
-           src="farmconnect_logo_assets/farmconnect-logo.webp"
+           src="/farmConnect_logo_assest/farmconnect-logo.webp"
           alt="FarmConnect Logo"
           className="mx-auto mb-3 h-16 w-16 rounded-full bg-white p-1 object-contain"
         />
@@ -564,7 +564,7 @@ if (page === 'landing') {
 
             <div className="flex items-center justify-center gap-3">
               <img
-                src="farmconnect_logo_assets/farmconnect-logo.webp"
+                src="/farmConnect_logo_assest/farmconnect-logo.webp"
                 alt="FarmConnect logo"
                 className="h-16 w-16 rounded-full bg-white object-contain"
               />
@@ -710,7 +710,7 @@ if (page === 'landing') {
         <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4">
           <div className="flex items-center gap-3">
             <img
-  src="public/farmConnect_logo_assest/farmconnect-logo.webp"
+  src="/farmConnect_logo_assest/farmconnect-logo.webp"
   alt="FarmConnect Logo"
   className="h-14 w-14 rounded-full object-contain bg-white"
 />
