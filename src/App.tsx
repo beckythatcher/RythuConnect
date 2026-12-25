@@ -95,7 +95,7 @@ function App() {
   const [loginError, setLoginError] = useState('')
   const [selectedCrop, setSelectedCrop] = useState('')
   const [offerSent, setOfferSent] = useState(false)
-  const [voiceActive, setVoiceActive] = useState(false)
+ 
   const [approved, setApproved] = useState(false)
 
   const [offerPrice, setOfferPrice] = useState('2000')
@@ -128,7 +128,7 @@ const [notifications, setNotifications] = useState<
 
 function speakTelugu(message: string) {
   setAssistantReply(message)
-  addNotification('RythuConnect voice assistant', message)
+  addNotification('FarmConnect voice assistant', message)
 
   if (!('speechSynthesis' in window)) {
     setMicError('Speech output is not supported in this browser.')
@@ -234,11 +234,6 @@ function markAllNotificationsRead() {
   setNotifications((previous) => previous.map((item) => ({ ...item, read: true })))
 }
 
-  function switchRole(newRole: Role) {
-    setRole(newRole)
-    setSelectedCrop('')
-    setOfferSent(false)
-  }
 
   function speakOffer() {
     if (!('speechSynthesis' in window)) {
@@ -255,7 +250,7 @@ function markAllNotificationsRead() {
 
     const message = teluguVoice
       ? `కొత్త పంట కొనుగోలు ఆఫర్ వచ్చింది. ${latestOffer.crop} పంటకు క్వింటాల్‌కు ${latestOffer.price} రూపాయలు.`
-      : `Hello farmer. A new purchase offer has arrived for ${latestOffer.crop}. The vendor is offering rupees ${latestOffer.price} per quintal. Please open RythuConnect and review the offer.`
+      : `Hello farmer. A new purchase offer has arrived for ${latestOffer.crop}. The vendor is offering rupees ${latestOffer.price} per quintal. Please open FarmConnect and review the offer.`
 
     const speech = new SpeechSynthesisUtterance(message)
     speech.lang = teluguVoice ? 'te-IN' : 'en-IN'
@@ -276,7 +271,7 @@ function markAllNotificationsRead() {
     }
 
     setLatestOffer({
-      vendor: 'RythuConnect Vendor',
+      vendor: 'FarmConnect Vendor',
       crop: selectedCrop,
       price: offerPrice,
       quantity: offerQuantity,
@@ -298,12 +293,12 @@ if (page === 'landing') {
         <div className="flex items-center gap-3">
           <img
             src="public/farmConnect_logo_assest/farmconnect-logo.webp"
-            alt="RythuConnect Logo"
+            alt="FarmConnect Logo"
             className="h-14 w-14 rounded-full object-contain"
           />
           <div>
             <h1 className="text-xl font-black text-green-900 md:text-2xl">
-              RythuConnect
+              FarmConnect
             </h1>
             <p className="text-xs font-semibold text-green-700">
               Direct Connection. Fair Opportunities.
@@ -528,13 +523,13 @@ if (page === 'landing') {
       <footer className="bg-green-950 px-5 py-8 text-center text-green-100">
 
         <img
-          src="/farmConnect_logo_assest/farmconnect-logo.webp"
-          alt="RythuConnect Logo"
+           src="farmconnect_logo_assets/farmconnect-logo.webp"
+          alt="FarmConnect Logo"
           className="mx-auto mb-3 h-16 w-16 rounded-full bg-white p-1 object-contain"
         />
 
         <h3 className="text-xl font-black">
-          RythuConnect
+          FarmConnect
         </h3>
 
         <p className="mt-2 text-sm text-green-200">
@@ -569,12 +564,12 @@ if (page === 'landing') {
 
             <div className="flex items-center justify-center gap-3">
               <img
-                src="/FarmConnect_logo_assets/farmconnect-logo.webp"
-                alt="RythuConnect logo"
+                src="farmconnect_logo_assets/farmconnect-logo.webp"
+                alt="FarmConnect logo"
                 className="h-16 w-16 rounded-full bg-white object-contain"
               />
               <div>
-                <h1 className="text-2xl font-black tracking-tight text-green-900">RythuConnect</h1>
+                <h1 className="text-2xl font-black tracking-tight text-green-900">FarmConnect</h1>
                 <p className="text-xs font-semibold text-green-700">Direct Connection. Fair Opportunities.</p>
               </div>
             </div>
@@ -588,7 +583,7 @@ if (page === 'landing') {
             </div>
 
             <div className="mt-5 text-center">
-              <h2 className="text-2xl font-black text-green-950">Welcome to RythuConnect</h2>
+              <h2 className="text-2xl font-black text-green-950">Welcome to FarmConnect</h2>
               <p className="mt-1 text-sm text-gray-500">Connect, trade and grow together</p>
             </div>
 
@@ -622,7 +617,7 @@ if (page === 'landing') {
                   <div className="mb-4 rounded-2xl border border-purple-200 bg-purple-50 p-4 text-center">
                     <span className="text-3xl">🛡️</span>
                     <h3 className="mt-2 font-extrabold text-purple-950">Administrator sign in</h3>
-                    <p className="mt-1 text-xs text-purple-800">Restricted access for the single RythuConnect administrator.</p>
+                    <p className="mt-1 text-xs text-purple-800">Restricted access for the single FarmConnect administrator.</p>
                   </div>
                   <label className="mb-2 text-sm font-bold text-gray-800">Administrator email</label>
                   <input
@@ -694,7 +689,7 @@ if (page === 'landing') {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-green-950/80 via-green-950/10 to-green-950/10" />
             <div className="absolute bottom-0 left-0 right-0 p-12 text-white">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-lime-200">RythuConnect</p>
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-lime-200">FarmConnect</p>
               <h2 className="mt-3 max-w-xl text-5xl font-black leading-tight">
                 Strong Farmers.<br />Strong India.
               </h2>
@@ -716,11 +711,11 @@ if (page === 'landing') {
           <div className="flex items-center gap-3">
             <img
   src="public/farmConnect_logo_assest/farmconnect-logo.webp"
-  alt="RythuConnect Logo"
+  alt="FarmConnect Logo"
   className="h-14 w-14 rounded-full object-contain bg-white"
 />
             <div>
-              <h1 className={`text-xl font-extrabold ${role === 'vendor' || role === 'admin' ? 'text-white' : 'text-green-800'}`}>RythuConnect</h1>
+              <h1 className={`text-xl font-extrabold ${role === 'vendor' || role === 'admin' ? 'text-white' : 'text-green-800'}`}>FarmConnect</h1>
               <p className={`text-xs ${role === 'vendor' ? 'text-blue-200' : role === 'admin' ? 'text-purple-200' : 'text-gray-500'}`}>Direct Connection. Fair Opportunities.</p>
             </div>
           </div>
@@ -747,7 +742,7 @@ if (page === 'landing') {
               {notificationOpen && (
                 <div className="absolute right-0 top-14 z-50 w-[min(90vw,380px)] rounded-2xl border border-gray-200 bg-white p-4 text-gray-900 shadow-2xl">
                   <div className="flex items-center justify-between gap-2">
-                    <div><h3 className="font-black">Notifications</h3><p className="text-xs text-gray-500">RythuConnect activity · Demo</p></div>
+                    <div><h3 className="font-black">Notifications</h3><p className="text-xs text-gray-500">FarmConnect activity · Demo</p></div>
                     <button onClick={markAllNotificationsRead} className="text-xs font-bold text-green-800">Mark all read</button>
                   </div>
                   <div className="mt-3 max-h-64 space-y-2 overflow-y-auto">
@@ -816,7 +811,7 @@ if (page === 'landing') {
 
 {assistantReply && (
   <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
-    <p className="font-bold text-blue-900">🔊 RythuConnect Assistant</p>
+    <p className="font-bold text-blue-900">🔊 FarmConnect Assistant</p>
     <p className="mt-2 text-gray-800">{assistantReply}</p>
     <button onClick={() => speakTelugu(assistantReply)} className="mt-3 rounded-lg bg-blue-800 px-4 py-2 font-bold text-white">🔊 వినండి మళ్ళీ</button>
   </div>
@@ -887,7 +882,7 @@ if (page === 'landing') {
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl bg-green-950 p-6 text-white md:p-8"><div className="relative z-10 max-w-xl"><p className="text-xs font-black uppercase tracking-[0.2em] text-lime-300">RythuConnect</p><h3 className="mt-2 text-2xl font-black md:text-3xl">బలమైన రైతు - బలమైన దేశం</h3><p className="mt-1 text-sm text-green-100">Strong Farmers, Strong India</p></div><div className="absolute -right-4 -top-8 text-[130px] opacity-20">🚜</div></div>
+            <div className="relative overflow-hidden rounded-2xl bg-green-950 p-6 text-white md:p-8"><div className="relative z-10 max-w-xl"><p className="text-xs font-black uppercase tracking-[0.2em] text-lime-300">FarmConnect</p><h3 className="mt-2 text-2xl font-black md:text-3xl">బలమైన రైతు - బలమైన దేశం</h3><p className="mt-1 text-sm text-green-100">Strong Farmers, Strong India</p></div><div className="absolute -right-4 -top-8 text-[130px] opacity-20">🚜</div></div>
 
             {/* DELIVERY SAMPLES */}
             <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
@@ -1139,7 +1134,7 @@ if (page === 'landing') {
               <div>
                 <p className="font-bold tracking-widest text-purple-700">ADMINISTRATION</p>
                 <h2 className="mt-2 text-3xl font-extrabold text-purple-950">Admin Dashboard 🛡️</h2>
-                <p className="mt-1 text-gray-500">Monitor RythuConnect users, listings and marketplace activity.</p>
+                <p className="mt-1 text-gray-500">Monitor FarmConnect users, listings and marketplace activity.</p>
               </div>
               <span className="rounded-full bg-purple-100 px-4 py-2 text-xs font-bold text-purple-900">SINGLE ADMIN ACCOUNT</span>
             </div>
@@ -1198,7 +1193,7 @@ if (page === 'landing') {
       </main>
 
       <footer className="py-8 text-center text-xs text-gray-400">
-        RythuConnect · Direct Connection. Fair Opportunities. · Hackathon Demo
+        FarmConnect · Direct Connection. Fair Opportunities. · Hackathon Demo
       </footer>
     </div>
   )
